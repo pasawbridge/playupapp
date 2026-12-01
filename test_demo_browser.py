@@ -1,0 +1,15 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage']); page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.set_content(Path(__file__).with_name('stage1-demo.html').read_text());page.locator('[data-role=parent]').click();page.locator('[data-action="go:profile"]').first.click();page.locator('#availform [name=on]').check();page.locator('#availform button').click();page.locator('[data-role=manager]').click();page.locator('[data-action="go:market"]').first.click();page.locator('[data-action="invite:v1"]').click();page.locator('[data-role=parent]').click();page.locator('[data-action="go:inbox"]').first.click();page.get_by_role('button',name='Accept',exact=True).click();assert 'confirmed' in page.locator('#main').inner_text();page.screenshot(path=str(Path(__file__).with_name('demo-browser-test.png')),full_page=True);page.get_by_role('button',name='Cancel booking').click();page.locator('[data-action="go:market"]').first.click();assert page.locator('[data-action="request:v3"]').is_disabled();print('PASS mobile-sized demo: availability, roles, invitation, confirmation, cancellation, level restriction')
+ page.locator('[data-action="go:transfer"]').first.click();page.locator('#recruitform [name=on]').check();page.locator('#recruitform button').click();page.locator('[data-role=manager]').click();page.locator('[data-action="go:transfer"]').first.click();page.locator('[data-action=togglerecruit]').click();page.locator('[data-action=trialinvite]').click();page.locator('[data-role=parent]').click();page.locator('[data-action="go:inbox"]').first.click();page.locator('[data-action=trialaccept]').click();assert 'accepted' in page.locator('#main').inner_text();print('PASS demo transfer trial')
+ page.locator('[data-role=manager]').click();page.locator('[data-action="go:friendlies"]').first.click();page.locator('#friendlyform button').click();page.locator('[data-action="friendly:f1"]').click();assert page.locator('[data-action="friendly:f1"]').is_disabled();print('PASS demo friendly finder')
+ page.locator('[data-action="go:profile"]').first.click()
+ for tier,label in [(3,'High'),(1,'Mid')]:
+  for i in range(6):
+   page.locator('#voteform [name=tier]').select_option(str(tier));page.locator('#voteform [name=played]').check();page.locator('#voteform button').click()
+   if i==2:assert 'Provisional review: '+label in page.locator('#main').inner_text()
+  assert 'Confirmed level\n'+label in page.locator('#main').inner_text()
+ print('PASS demo automatic upward and downward classification')
+ page.locator('[data-action="go:market"]').first.click();page.locator('#vacancyform [name=permission]').check();page.locator('#vacancyform [name=sos]').check();page.locator('#vacancyform button').click();assert 'SOS' in page.locator('#main').inner_text();assert not errors,errors;print('PASS demo SOS; no page errors (storage persistence not exercised)');b.close()

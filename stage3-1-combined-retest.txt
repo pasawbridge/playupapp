@@ -1,0 +1,132 @@
+PLAYUP — STAGE 3.1 COMBINED RETEST
+Scope: exact original Stage 3 ZIP extracted to a clean temporary directory. All HTTP suites use temporary fictional-data databases and independent sessions. The browser suite uses Chromium with a mobile-sized viewport and exercises the standalone demo, not the new server UI. No physical iPhone or production testing.
+Original SHA256: 06e9ab352d3963e0a2e6a934431f506d22b2a96c0e1a8d33be1a5a5c8d45acac
+
+ORIGINAL BUILD
+All eight original scripts exited 0. A supplemental combined test revealed incorrect attribution of clean sheets when the selected keeper was normally an outfielder and the registered keeper was outfield. Actual original clean award: member 2; expected member 1. (The diagnostic log's expected tuple omitted the clean flag; the corrected assertion tests the full pair.)
+
+CORRECTION
+Use actual keeper role and recorded substitutions; store actual end minute; apply same logic when manually editing clean sheet records for finished matchday games. Half-time swaps do not qualify as a full-match individual clean sheet. A keeper who covers every positive minute qualifies even when substitutions occur at minute zero or the final whistle. Historical awards are not automatically recalculated. The schema upgrade was separately tested: adding finished_minute twice preserved the legacy fixture row.
+
+FINAL CORRECTED BUILD — all nine distinct scripts passed (the extended matchday suite was rerun, making ten successful executions). Some scripts import the earlier test class, so individual unittest counts overlap.
+
+=== test_all_modules_stage3 | EXIT 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 18.951s
+
+OK
+PASS: same linked squad supports fixture, result, statistics and parent calendar
+PASS: same parent link supports calendar, poll, private message and private part-paid balance
+PASS: club aggregates finance without access to private parent details
+PASS: guest market booking coexists with linked squad, finances and calendar
+LIMITATION CONFIRMED: accepted guest booking not imported into calendar
+PASS: Stage 3 live result, substitutions, stats, voting, graphics and calendar work with the prior modules on one database
+PASS: clean sheet follows selected matchday goalkeeper, not profile position
+PASS: manual clean-sheet edit honours matchday goalkeeper role
+PASS: all modules retain records after server restart on same database
+PASS: matchday state persists after restart
+PASS: membership revocation blocks team calendar, messaging, finance; independent guest booking remains
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+=== test_comms | EXIT 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 18.340s
+
+OK
+PASS: one-time links, age and ownership checks, calendar/fixtures, cancellation, poll updates and closure, automatic weekly polls without duplicates, private messages, announcements, HTML escaping, persistence, access revocation and rejoin isolation
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+=== test_cross_module | EXIT 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 19.079s
+
+OK
+PASS: same linked squad supports fixture, result, statistics and parent calendar
+PASS: same parent link supports calendar, poll, private message and private part-paid balance
+PASS: club aggregates finance without access to private parent details
+PASS: guest market booking coexists with linked squad, finances and calendar
+LIMITATION CONFIRMED: accepted guest booking not imported into calendar
+PASS: all modules retain records after server restart on same database
+PASS: membership revocation blocks team calendar, messaging, finance; independent guest booking remains
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+=== test_demo_browser | EXIT 0 ===
+PASS mobile-sized demo: availability, roles, invitation, confirmation, cancellation, level restriction
+PASS demo transfer trial
+PASS demo friendly finder
+PASS demo automatic upward and downward classification
+PASS demo SOS; no page errors (storage persistence not exercised)
+
+=== test_expanded | EXIT 0 ===
+./usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7605b72980>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7605b73100>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7605b731f0>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7605b73970>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 2 tests in 24.875s
+
+OK
+PASS vacancy capacity, withdrawal, reopening and re-invitation
+PASS multiple profiles, switching, cross-account isolation
+PASS recruitment opt-in, trial invite, acceptance, permissions
+PASS friendly posting, request, host acceptance and booking lock
+PASS three/six upward and downward ratings, duplicate assessment rejection and automatic confirmation
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+=== test_finance | EXIT 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 18.344s
+
+OK
+PASS: precise GBP totals, partial/full payments, overpayment and invalid amount rejection, void records, duplicate charge protection, private parent balances, revocation/rejoin isolation, one-use club codes, two-party approval, multi-team totals, scope and persistence
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+=== test_matchday | EXIT 0 ===
+.
+----------------------------------------------------------------------
+Ran 1 test in 10.203s
+
+OK
+PASS all formats, valid formation, duplicate / foreign player rejection, rotation and chronological substitutions, live goals/assists, undo, final score, actual minutes, clean sheet, season and calendar integration, parent voting and access restrictions, bench exclusion, abandonment without statistics, branded SVG and PNG downloads
+
+=== test_matchday_extended | EXIT 0 ===
+.
+----------------------------------------------------------------------
+Ran 1 test in 2.883s
+
+OK
+PASS keeper swaps, zero-minute swaps and early finish: actual goalkeeper minutes determine full-match clean sheet
+PASS all formats, valid formation, duplicate / foreign player rejection, rotation and chronological substitutions, live goals/assists, undo, final score, actual minutes, clean sheet, season and calendar integration, parent voting and access restrictions, bench exclusion, abandonment without statistics, branded SVG and PNG downloads
+
+=== test_stage1b | EXIT 0 ===
+.
+----------------------------------------------------------------------
+Ran 1 test in 11.764s
+
+OK
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+=== test_teamhub | EXIT 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 16.356s
+
+OK
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+PASS squad, seasons, fixtures, result, stat edits and totals, clean sheets, awards, abandonment, season isolation, access control
+
+REMAINING LIMITATIONS
+Accepted marketplace bookings are still not imported into calendar (explicitly confirmed by cross-module tests). Parent season stats, comprehensive scheduling conflict checks, real-time messages and push notifications, official badge/photo upload, drag/drop, automatic clock, equal-time optimisation, actual verification, safeguarding and security review, live hosting and physical iPhone testing remain outstanding. Automated tests cover specified workflows, not every possible input or user interaction. Existing data from earlier builds should be backed up before upgrade. No live billing or real child information.

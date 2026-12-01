@@ -1,0 +1,8 @@
+*.sqlite*
+*.db*
+*.key
+*.enc
+.env*
+__pycache__
+*.pyc
+.git

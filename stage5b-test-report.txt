@@ -1,0 +1,259 @@
+PLAYUP STAGE 5B — LOCAL REGRESSION REPORT
+Base: PlayUp_Stage_5A_Source.zip; additive Community module.
+16 test scripts: 15 exit 0; 1 environment-blocked direct browser test.
+Initial parallel run timed out before four scripts completed; those four were rerun separately and passed.
+New community flows tested via real local authenticated HTTP; original demo and isolated rendering harness run in Chromium. No physical iPhone or production deployment.
+
+=== test_all_modules_stage3.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 12.913s
+
+OK
+PASS: same linked squad supports fixture, result, statistics and parent calendar
+PASS: same parent link supports calendar, poll, private message and private part-paid balance
+PASS: club aggregates finance without access to private parent details
+PASS: guest market booking coexists with linked squad, finances and calendar
+PASS: accepted guest booking imported into calendar
+PASS: Stage 3 live result, substitutions, stats, voting, graphics and calendar work with the prior modules on one database
+PASS: clean sheet follows selected matchday goalkeeper, not profile position
+PASS: manual clean-sheet edit honours matchday goalkeeper role
+PASS: all modules retain records after server restart on same database
+PASS: matchday state persists after restart
+PASS: membership revocation blocks team calendar, messaging, finance; independent guest booking remains
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_all_modules_stage4.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 13.329s
+
+OK
+PASS: same linked squad supports fixture, result, statistics and parent calendar
+PASS: same parent link supports calendar, poll, private message and private part-paid balance
+PASS: club aggregates finance without access to private parent details
+PASS: guest market booking coexists with linked squad, finances and calendar
+PASS: accepted guest booking imported into calendar
+PASS: Stage 3 live result, substitutions, stats, voting, graphics and calendar work with the prior modules on one database
+PASS: clean sheet follows selected matchday goalkeeper, not profile position
+PASS: manual clean-sheet edit honours matchday goalkeeper role
+PASS: matchday-generated stats feed the parent passport; live edits override saved snapshots; reports, awards and training plans coexist with all prior modules
+PASS: all modules retain records after server restart on same database
+PASS: matchday state persists after restart
+PASS: membership revocation blocks team calendar, messaging, finance; independent guest booking remains
+PASS: restart preserves passport, awards and training; revocation preserves saved career totals but removes live reports and awards while independent guest booking remains
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_comms.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 12.215s
+
+OK
+PASS: one-time links, age and ownership checks, calendar/fixtures, cancellation, poll updates and closure, automatic weekly polls without duplicates, private messages, announcements, HTML escaping, persistence, access revocation and rejoin isolation
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_community.py | exit 0 ===
+/usr/lib/python3.13/email/message.py:150: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fc914d65b70>
+  def __init__(self, policy=compat32):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 2 tests in 10.896s
+
+OK
+PASS: six listing types, role checks, filters, private requests, duplicate request prevention, competing requests, cancellation/reopening, completion, explicit sponsorship income both directions, duplicate income prevention, persistence
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_cross_module.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 12.866s
+
+OK
+PASS: same linked squad supports fixture, result, statistics and parent calendar
+PASS: same parent link supports calendar, poll, private message and private part-paid balance
+PASS: club aggregates finance without access to private parent details
+PASS: guest market booking coexists with linked squad, finances and calendar
+PASS: accepted guest booking imported into calendar
+PASS: all modules retain records after server restart on same database
+PASS: membership revocation blocks team calendar, messaging, finance; independent guest booking remains
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_demo_browser.py | exit 0 ===
+PASS mobile-sized demo: availability, roles, invitation, confirmation, cancellation, level restriction
+PASS demo transfer trial
+PASS demo friendly finder
+PASS demo automatic upward and downward classification
+PASS demo SOS; no page errors (storage persistence not exercised)
+
+
+=== test_development.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 11.276s
+
+OK
+PASS: two-team career totals, snapshot deduplication, report draft/release/withdraw, awards and printable records, training library/custom drills and totals, access restrictions, revoked access, reused squad slot isolation, restart persistence, deletion
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_ecosystem.py | exit 0 ===
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8d7b0>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8d5d0>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8e890>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8f010>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8f100>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8f6a0>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/http/cookiejar.py:1283: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9114c8f970>
+  for cookie in cookies_by_name.values():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 2 tests in 18.517s
+
+OK
+PASS: age/level and ownership checks, group schedule, standings, tie protection, semifinals, shootouts, champion trophy, booking request/accept/cancel, provider overlaps, competing request withdrawal, linked calendar, agreed fee vs paid expense, duplicate payment and persistence
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_expanded.py | exit 0 ===
+./usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f935854e980>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f935854f100>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f935854f1f0>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f935854f970>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 2 tests in 14.624s
+
+OK
+PASS vacancy capacity, withdrawal, reopening and re-invitation
+PASS multiple profiles, switching, cross-account isolation
+PASS recruitment opt-in, trial invite, acceptance, permissions
+PASS friendly posting, request, host acceptance and booking lock
+PASS three/six upward and downward ratings, duplicate assessment rejection and automatic confirmation
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_finance.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 11.649s
+
+OK
+PASS: precise GBP totals, partial/full payments, overpayment and invalid amount rejection, void records, duplicate charge protection, private parent balances, revocation/rejoin isolation, one-use club codes, two-party approval, multi-team totals, scope and persistence
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_integration_improvements.py | exit 0 ===
+.
+----------------------------------------------------------------------
+Ran 1 test in 9.262s
+
+OK
+PASS: accepted guest, trial and friendly calendar entries; cancellation; parent/manager scope; training and identical-start conflict checks
+PASS: separate guest statistics, permissions, automatic career snapshot without manual save, private access withdrawal
+PASS: private safety reports and operator closure
+PASS: distinct classic and bold graphic exports
+
+
+=== test_live_browser.py | exit 1 ===
+Traceback (most recent call last):
+  File "/mnt/data/playup-stage5b/test_live_browser.py", line 32, in <module>
+    context.route(origin+'/**',forward);page.goto(origin+'/messages',timeout=10000);assert page.locator('[data-feed]').count()>0;url=origin
+                                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://playup-demo.test/messages
+Call log:
+  - navigating to "https://playup-demo.test/messages", waiting until "load"
+
+
+
+=== test_matchday.py | exit 0 ===
+.
+----------------------------------------------------------------------
+Ran 1 test in 4.771s
+
+OK
+PASS keeper swaps, zero-minute swaps and early finish: actual goalkeeper minutes determine full-match clean sheet
+PASS all formats, valid formation, duplicate / foreign player rejection, rotation and chronological substitutions, live goals/assists, undo, final score, actual minutes, clean sheet, season and calendar integration, parent voting and access restrictions, bench exclusion, abandonment without statistics, branded SVG and PNG downloads
+
+
+=== test_render_harness.py | exit 0 ===
+PASS: actual authenticated HTML rendered on mobile-sized Chromium for all main parent pages
+PASS: actual authenticated HTML rendered on mobile-sized Chromium for all main manager pages
+PASS: actual polling JavaScript with real authenticated responses preserves draft
+PASS: revocation clears feed and disables stale forms; no page JavaScript errors in isolated harness
+
+
+=== test_stage1b.py | exit 0 ===
+.
+----------------------------------------------------------------------
+Ran 1 test in 5.776s
+
+OK
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+
+=== test_teamhub.py | exit 0 ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 7.751s
+
+OK
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+PASS squad, seasons, fixtures, result, stat edits and totals, clean sheets, awards, abandonment, season isolation, access control
+

@@ -1,0 +1,98 @@
+PLAYUP STAGE 3 – LOCAL TEST REPORT
+30 November 2026
+Base: exact Stage 2C source archive. New matchday module integrated with existing fixture/stat tables.
+Final tests on clean temporary databases; original standalone demo exercised in Chromium at mobile viewport.
+
+
+--- test_stage1b (exit 0) ---
+.
+----------------------------------------------------------------------
+Ran 1 test in 10.538s
+
+OK
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+--- test_expanded (exit 0) ---
+./usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd611d36980>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd611d37100>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd611d371f0>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/email/feedparser.py:90: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd611d37970>
+  for ateof in reversed(self._eofstack):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 2 tests in 24.315s
+
+OK
+PASS vacancy capacity, withdrawal, reopening and re-invitation
+PASS multiple profiles, switching, cross-account isolation
+PASS recruitment opt-in, trial invite, acceptance, permissions
+PASS friendly posting, request, host acceptance and booking lock
+PASS three/six upward and downward ratings, duplicate assessment rejection and automatic confirmation
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+--- test_teamhub (exit 0) ---
+..
+----------------------------------------------------------------------
+Ran 2 tests in 14.489s
+
+OK
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+PASS squad, seasons, fixtures, result, stat edits and totals, clean sheets, awards, abandonment, season isolation, access control
+
+--- test_comms (exit 0) ---
+..
+----------------------------------------------------------------------
+Ran 2 tests in 14.464s
+
+OK
+PASS: one-time links, age and ownership checks, calendar/fixtures, cancellation, poll updates and closure, automatic weekly polls without duplicates, private messages, announcements, HTML escaping, persistence, access revocation and rejoin isolation
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+--- test_finance (exit 0) ---
+..
+----------------------------------------------------------------------
+Ran 2 tests in 16.018s
+
+OK
+PASS: precise GBP totals, partial/full payments, overpayment and invalid amount rejection, void records, duplicate charge protection, private parent balances, revocation/rejoin isolation, one-use club codes, two-party approval, multi-team totals, scope and persistence
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+--- test_cross_module (exit 0) ---
+..
+----------------------------------------------------------------------
+Ran 2 tests in 17.282s
+
+OK
+PASS: same linked squad supports fixture, result, statistics and parent calendar
+PASS: same parent link supports calendar, poll, private message and private part-paid balance
+PASS: club aggregates finance without access to private parent details
+PASS: guest market booking coexists with linked squad, finances and calendar
+LIMITATION CONFIRMED: accepted guest booking not imported into calendar
+PASS: all modules retain records after server restart on same database
+PASS: membership revocation blocks team calendar, messaging, finance; independent guest booking remains
+PASS: separate accounts, approval gate, level filter, forged invite blocked, cross-account access blocked, recipient acceptance, double booking blocked, future completion blocked, persistence after restart
+
+--- New Stage 3 tests ---
+.
+----------------------------------------------------------------------
+Ran 1 test in 3.612s
+
+OK
+PASS all formats, valid formation, duplicate / foreign player rejection, rotation and chronological substitutions, live goals/assists, undo, final score, actual minutes, clean sheet, season and calendar integration, parent voting and access restrictions, bench exclusion, abandonment without statistics, branded SVG and PNG downloads
+
+--- Browser demo ---
+PASS mobile-sized demo: availability, roles, invitation, confirmation, cancellation, level restriction
+PASS demo transfer trial
+PASS demo friendly finder
+PASS demo automatic upward and downward classification
+PASS demo SOS; no page errors (storage persistence not exercised)
+
+LIMITATIONS
+Authenticated HTTP tests cover the new matchday server, not physical iPhone or full new UI interaction. Docker image not built. SVG/PNG generated and decoded; initial PNG font issue corrected. Rotation uses a simple queue and is advisory. Live minutes manually entered. No crest uploads or award/squad graphics yet. Known Stage 2C calendar-import limitation persists. No production readiness claim.
